@@ -1,0 +1,24 @@
+<div class="author-form">
+  <form (ngSubmit)="submitAuthor()">
+    <label>
+      Name:
+      <input [(ngModel)]="author.name" name="name" required />
+    </label>
+    <label>
+      Bio:
+      <input [(ngModel)]="author.bio" name="bio" />
+    </label>
+    <button type="submit">{{ editing ? 'Save' : 'Add' }}</button>
+    <button *ngIf="editing" (click)="cancelEdit()">Cancel</button>
+  </form>
+</div>
+<div class="author-list">
+  <h3>Author List</h3>
+  <ul>
+    <li *ngFor="let a of authors">
+      {{a.name}} - {{a.bio}}
+      <button (click)="editAuthor(a)">Edit</button>
+      <button (click)="deleteAuthor(a.id)">Delete</button>
+    </li>
+  </ul>
+</div>

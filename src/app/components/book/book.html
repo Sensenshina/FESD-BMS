@@ -1,0 +1,35 @@
+<div class="book-form">
+  <form (ngSubmit)="submitBook()">
+    <label>
+      Title:
+      <input [(ngModel)]="book.title" name="title" required />
+    </label>
+    <label>
+      Year:
+      <input [(ngModel)]="book.year" name="year" type="number" min="0" required />
+    </label>
+    <label>
+      Genre:
+      <input [(ngModel)]="book.genre" name="genre" required />
+    </label>
+    <label>
+      Author:
+      <select [(ngModel)]="book.authorId" name="authorId" required>
+        <option *ngFor="let author of authorList" [value]="author.id">{{author.name}}</option>
+      </select>
+    </label>
+    <button type="submit">{{ editing ? 'Save' : 'Add' }}</button>
+    <button *ngIf="editing" (click)="cancelEdit()">Cancel</button>
+  </form>
+</div>
+
+<div class="book-list">
+  <h3>Book List</h3>
+  <ul>
+    <li *ngFor="let b of books">
+      {{b.title}} ({{b.genre}}, {{b.year}}) by {{getAuthorName(b.authorId)}}
+      <button (click)="editBook(b)">Edit</button>
+      <button (click)="deleteBook(b.id)">Delete</button>
+    </li>
+  </ul>
+</div>

@@ -1,23 +1,10 @@
-import { TestBed } from '@angular/core/testing';
-import { App } from './app';
-
+import { BookComponent } from './components/book/book';
+import { AuthorComponent } from './components/author/author';
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    }).compileComponents();
+  it('BookComponent should be created', () => {
+    expect(new BookComponent(null as any, null as any)).toBeTruthy();
   });
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, FESD-BMS');
+  it('AuthorComponent should be created', () => {
+    expect(new AuthorComponent(null as any)).toBeTruthy();
   });
 });

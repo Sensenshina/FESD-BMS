@@ -1,12 +1,13 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { RouterModule } from '@angular/router';
+import { routes } from './app.routes';
+import { BookComponent } from './components/book/book';
+import { AuthorComponent } from './components/author/author';
 
-@Component({
-  selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+@NgModule({
+  declarations: [BookComponent, AuthorComponent],
+  imports: [BrowserModule, RouterModule.forRoot(routes)],
+  bootstrap: [BookComponent]
 })
-export class App {
-  protected readonly title = signal('FESD-BMS');
-}
+export class AppModule {}

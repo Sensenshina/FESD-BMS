@@ -1,1 +1,10 @@
-/* You can add global styles to this file, and also import other style files */
+nav {
+  background: #f7f7f7;
+  padding: 1rem;
+}
+nav a {
+  margin-right: 1rem;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
